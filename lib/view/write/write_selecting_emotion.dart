@@ -12,9 +12,9 @@ import 'package:trade_diary/router.dart';
 import 'package:trade_diary/service/draft_store.dart';
 import 'package:trade_diary/service/notification_service.dart';
 import 'package:trade_diary/util/emotion.dart';
-import 'package:trade_diary/util/level.dart';
 import 'package:trade_diary/util/quill_content_util.dart';
 import 'package:trade_diary/view/components/button.dart';
+import 'package:trade_diary/view/components/diary_complete_dialog.dart';
 import 'package:trade_diary/view/components/top_navigation_bar.dart';
 
 class WriteSelectingEmotion extends ConsumerStatefulWidget {
@@ -49,7 +49,6 @@ class _WriteSelectingEmotionState extends ConsumerState<WriteSelectingEmotion> {
   Future<void> _complete() async {
     if (_saving) return;
     setState(() => _saving = true);
-    final messenger = ScaffoldMessenger.of(context);
     final container = ProviderScope.containerOf(context);
     final expBefore = ref.read(profileProvider).value?.exp;
     try {
@@ -61,7 +60,8 @@ class _WriteSelectingEmotionState extends ConsumerState<WriteSelectingEmotion> {
       }
       final id = ref.read(draftStoreProvider).activeId ?? widget.draftId;
       if (id == null) throw StateError('작성 화면에서 다시 시도해 주세요');
-      await _saveEmotion(ref.read(diaryProvider).emotion);
+      final emotion = ref.read(diaryProvider).emotion;
+      await _saveEmotion(emotion);
       if (!mounted) return;
       await ref.read(draftStoreProvider).complete(id);
       container.invalidate(diaryListProvider);
@@ -72,20 +72,14 @@ class _WriteSelectingEmotionState extends ConsumerState<WriteSelectingEmotion> {
       );
       container.read(diaryProvider.notifier).reset();
       if (!mounted) return;
-      PageRouter.router.go('/diary');
-      if (expBefore != null) {
-        final levels = LevelSystem();
-        final levelAfter = levels.getLevel(expBefore + 1);
-        messenger.showSnackBar(
-          SnackBar(
-            content: Text(
-              levelAfter > levels.getLevel(expBefore)
-                  ? '감자가 LV.$levelAfter로 성장했어요!'
-                  : '오늘도 감자가 쑥쑥 자랐어요',
-            ),
-          ),
-        );
-      }
+      await showDialog(
+        context: context,
+        barrierDismissible: false,
+        useSafeArea: false,
+        builder: (_) =>
+            DiaryCompleteDialog(emotion: emotion, expBefore: expBefore),
+      );
+      PageRouter.router.go('/home');
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
