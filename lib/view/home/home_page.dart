@@ -101,7 +101,6 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   Widget _buildHeaderImages() {
-    final exp = ref.watch(profileProvider).value?.exp;
     return SizedBox(
       height: 282.h,
       child: Stack(
@@ -115,55 +114,14 @@ class _HomePageState extends ConsumerState<HomePage> {
               height: 135.h,
             ),
           ),
-          Positioned(top: 44.h, left: 24.w, child: _buildDream(exp)),
-        ],
-      ),
-    );
-  }
-
-  // 구름 속 다음 모습은 실루엣에서 시작해 진행될수록 또렷해진다.
-  Widget _buildDream(int? exp) {
-    final levels = LevelSystem();
-    final target = exp == null ? 0 : levels.expToNextLevel(exp);
-    final progress = target == 0 ? 0.0 : levels.getEarnedExp(exp!) / target;
-    final asset = exp == null || target == 0
-        ? null
-        : 'assets/images/character/img-potato-${levels.getLevel(exp) + 1}lv.png';
-    return SizedBox(
-      width: 136.w,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Image.asset("assets/images/character/cloud.png", width: 136.w),
-          if (asset != null)
-            Padding(
-              padding: EdgeInsets.only(top: 14.h),
-              child: SizedBox(
-                width: 62.w,
-                height: 40.h,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    Image.asset(
-                      asset,
-                      color: Colors.white.withValues(alpha: 0.85),
-                      excludeFromSemantics: true,
-                    ),
-                    Opacity(
-                      opacity: (progress * 0.85).clamp(0.0, 1.0),
-                      child: Image.asset(asset, excludeFromSemantics: true),
-                    ),
-                    if (progress == 0)
-                      Text(
-                        '?',
-                        style: AppTextStyle.m2Semi.copyWith(
-                          color: const Color(0xFF6FA5C4),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+          Positioned(
+            top: 56.h,
+            left: 32.w,
+            child: Image.asset(
+              "assets/images/character/cloud.png",
+              width: 102.w,
             ),
+          ),
         ],
       ),
     );
