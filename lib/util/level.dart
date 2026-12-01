@@ -1,6 +1,6 @@
 class LevelSystem {
   // 각 레벨에 필요한 누적 경험치
-  final List<int> levelExp = [15, 34, 57, 92, 135, 372];
+  final List<int> levelExp = [1, 3, 7, 15, 30, 60];
 
   int getLevel(int exp) {
     for (int i = 0; i < levelExp.length; i++) {

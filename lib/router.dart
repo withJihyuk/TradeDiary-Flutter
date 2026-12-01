@@ -16,6 +16,7 @@ import 'package:trade_diary/view/login/login_page.dart';
 import 'package:trade_diary/view/my/my_page.dart';
 import 'package:trade_diary/view/nickname/nickname_page.dart';
 import 'package:trade_diary/view/splash/splash_page.dart';
+import 'package:trade_diary/view/start/start_page.dart';
 import 'package:trade_diary/view/write/write_page.dart';
 
 class PageRouter {
@@ -55,6 +56,7 @@ class PageRouter {
         builder: (context, state) => const DraftListPage(),
       ),
       GoRoute(path: '/login', builder: (context, state) => const LoginPage()),
+      GoRoute(path: '/start', builder: (context, state) => const StartPage()),
       GoRoute(
         path: '/write',
         builder: (context, state) {
